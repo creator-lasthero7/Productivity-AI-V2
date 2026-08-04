@@ -1,0 +1,508 @@
+/* Dashboard Page — Nexar-Inspired 3-Column Layout */
+
+.dashboardContainer {
+  display: grid;
+  grid-template-columns: 280px 1fr 320px;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+/* Left Column */
+.leftCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.greetingHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.greetingAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--gradient-amber);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  box-shadow: 0 4px 14px rgba(245, 166, 35, 0.35);
+}
+
+.greetingTitle {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  font-family: var(--font-accent);
+}
+
+/* AI Insights Card (Replacing workspacePill) */
+.aiInsightsCard {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: var(--card-shadow);
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.aiInsightsCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, #6161ff 0%, #9450fd 100%);
+  border-radius: 4px 0 0 4px;
+}
+
+.aiInsightsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.aiInsightsTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.aiSparkle {
+  font-size: 1.1rem;
+}
+
+.aiInsightsTitle {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+}
+
+.aiRefreshBtn {
+  background: transparent;
+  border: none;
+  font-size: 0.85rem;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.aiRefreshBtn:hover {
+  opacity: 1;
+  transform: rotate(90deg);
+}
+
+.aiInsightsText {
+  font-size: 0.825rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.efficiencyBox {
+  margin: var(--space-4) 0;
+}
+
+.efficiencyNumber {
+  font-size: 4.2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text-primary);
+  font-family: var(--font-accent);
+  letter-spacing: -0.04em;
+}
+
+.efficiencyLabel {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+/* Golden Sprint Metrics Card (Single Metric) */
+.metricsCard {
+  background: linear-gradient(135deg, #f5a623 0%, #ff9f7f 100%) !important;
+  color: #1a1a2e !important;
+  border-radius: 24px !important;
+  padding: 20px 22px !important;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(245, 166, 35, 0.35) !important;
+}
+
+.metricsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.metricsTitle {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #1a1a2e;
+}
+
+.metricsTag {
+  background: #ffffff;
+  color: #1a1a2e;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.singleMetricValue {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #1a1a2e;
+  line-height: 1;
+  margin-bottom: 4px;
+  font-family: var(--font-accent);
+}
+
+.singleMetricLabel {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(26, 26, 46, 0.8);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Center Column */
+.centerCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.centerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.centerTitle {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.activeItemCard {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: var(--card-shadow);
+  transition: all var(--duration-normal) ease;
+  position: relative;
+}
+
+.activeItemCard:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.itemTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.itemTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.itemIcon {
+  font-size: 1.25rem;
+}
+
+.itemTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.itemBadgeSession {
+  background: #34c759;
+  color: #ffffff;
+  padding: 4px 14px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.itemBadgeAction {
+  background: #f5a623;
+  color: #ffffff;
+  padding: 4px 14px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.itemMetaGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.metaLabel {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.metaVal {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.itemFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.avatarGroup {
+  display: flex;
+  align-items: center;
+}
+
+.avatarCircle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid white;
+  margin-left: -8px;
+  background: var(--color-primary);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatarCircle:first-child {
+  margin-left: 0;
+}
+
+.enterBtn {
+  background: #f5f6f8;
+  color: var(--text-primary);
+  border: 1px solid var(--card-border);
+  padding: 8px 20px;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.enterBtn:hover {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.aiBeginBtn {
+  background: #1a1a2e;
+  color: #ffffff;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(26, 26, 46, 0.2);
+}
+
+.aiBeginBtn:hover {
+  background: #6161ff;
+  transform: translateY(-1px);
+}
+
+/* Right Column */
+.rightCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.fastCommandsCard {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.fastHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.fastTitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.addItemBtn {
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.addItemBtn:hover {
+  color: var(--color-primary);
+}
+
+.commandList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.commandItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.commandItem:hover {
+  background: var(--card-bg-hover);
+  border-color: var(--color-primary);
+  transform: translateX(4px);
+}
+
+.commandArrow {
+  font-size: 0.8rem;
+  color: var(--text-tertiary);
+}
+
+.audioInputCard {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 16px 20px;
+  box-shadow: var(--card-shadow);
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.audioBadge {
+  background: #ff3b5c;
+  color: white;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.audioPromptText {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.35;
+  margin-bottom: 10px;
+  font-family: var(--font-sans);
+}
+
+.audioWaveVisualizer {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+  margin: 10px 0;
+}
+
+.waveBar {
+  flex: 1;
+  background: #6161ff;
+  border-radius: 10px;
+  animation: wavePulse 1.2s ease-in-out infinite alternate;
+}
+
+.waveBar:nth-child(2n) { animation-delay: 0.2s; height: 70%; }
+.waveBar:nth-child(3n) { animation-delay: 0.4s; height: 100%; }
+.waveBar:nth-child(4n) { animation-delay: 0.1s; height: 50%; }
+
+@keyframes wavePulse {
+  0% { transform: scaleY(0.4); opacity: 0.5; }
+  100% { transform: scaleY(1); opacity: 1; }
+}
+
+.audioMicBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  margin: 0 auto;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.audioMicBtn:hover {
+  background: #6161ff;
+  color: white;
+  transform: scale(1.1);
+}
+
+/* Responsive Grid */
+@media (max-width: 1200px) {
+  .dashboardContainer {
+    grid-template-columns: 1fr;
+  }
+}
