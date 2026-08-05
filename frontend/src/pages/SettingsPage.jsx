@@ -2,6 +2,7 @@ import React from 'react';
 import PageHeader from '../components/layout/PageHeader.jsx';
 import ThemeToggle from '../components/layout/ThemeToggle.jsx';
 import { useApp } from '../context/AppContext.jsx';
+import { compressImage, safeSetItem } from '../utils/imageCompressor.js';
 
 export default function SettingsPage() {
   const { preferences, user, theme, sendEmailReport, updatePreference } = useApp();
@@ -42,17 +43,17 @@ export default function SettingsPage() {
               accept="image/*"
               id="vite-profile-photo-upload"
               style={{ display: 'none' }}
-              onChange={(e) => {
+              onChange={async (e) => {
                 const file = e.target.files?.[0];
                 if (file) {
-                  const reader = new FileReader();
-                  reader.onloadend = () => {
-                    const dataUrl = reader.result;
+                  try {
+                    const dataUrl = await compressImage(file, 200, 200, 0.75);
                     const updated = { ...user, avatar: dataUrl };
-                    localStorage.setItem('prod_ai_user', JSON.stringify(updated));
+                    safeSetItem('prod_ai_user', updated);
                     window.location.reload();
-                  };
-                  reader.readAsDataURL(file);
+                  } catch (err) {
+                    console.error('Image compression failed:', err);
+                  }
                 }
               }}
             />

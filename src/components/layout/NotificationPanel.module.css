@@ -137,7 +137,7 @@
 }
 
 .task { border-left-color: var(--accent-orange); }
-.habit { border-left-color: var(--accent-purple); }
+.habit { border-left-color: var(--color-primary); }
 .ai { border-left-color: var(--accent-teal); }
 .deadline { border-left-color: #ef4444; background: rgba(239, 68, 68, 0.04); }
 

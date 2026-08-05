@@ -201,9 +201,9 @@
 
 /* AI Recommendation Card */
 .aiAdviceCard {
-  background: radial-gradient(ellipse at top right, hsla(265, 75%, 65%, 0.08), transparent 70%), rgba(255,255,255,0.02);
+  background: radial-gradient(ellipse at top right, rgba(255, 200, 87, 0.08), transparent 70%), rgba(255,255,255,0.02);
   border: 1px solid var(--glass-border);
-  border-left: 3px solid var(--accent-purple);
+  border-left: 3px solid var(--color-primary);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
   position: relative;
@@ -226,14 +226,14 @@
 
 .aiAdviceIcon {
   font-size: 1.35rem;
-  color: var(--accent-purple);
+  color: var(--color-primary);
   animation: pulseIcon 2.5s infinite;
-  filter: drop-shadow(0 0 10px hsla(265, 75%, 65%, 0.4));
+  filter: drop-shadow(0 0 10px rgba(255, 200, 87, 0.4));
 }
 
 @keyframes pulseIcon {
   0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.15); filter: brightness(1.2) drop-shadow(0 0 15px hsla(265, 75%, 65%, 0.6)); }
+  50% { transform: scale(1.15); filter: brightness(1.2) drop-shadow(0 0 15px rgba(255, 200, 87, 0.6)); }
 }
 
 .aiAdviceBody p {
@@ -268,7 +268,7 @@
 
 .advicePill::before {
   content: '→';
-  color: var(--accent-purple);
+  color: var(--color-primary);
   font-weight: bold;
 }
 

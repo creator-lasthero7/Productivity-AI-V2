@@ -276,7 +276,7 @@ export default function AnalyticsPage() {
 
                     const strokeColors = [
                       'var(--accent-teal)',
-                      'var(--accent-purple)',
+                      'var(--accent-orange)',
                       'var(--accent-amber)',
                       'var(--accent-blue)',
                       'var(--accent-rose)'
@@ -303,7 +303,7 @@ export default function AnalyticsPage() {
                 {/* Legends */}
                 <div className={styles.donutLegend}>
                   {finalCategories.map((cat, idx) => {
-                    const colors = ['teal', 'purple', 'amber', 'blue', 'rose'];
+                    const colors = ['teal', 'orange', 'amber', 'blue', 'rose'];
                     const colClass = colors[idx % colors.length];
 
                     return (

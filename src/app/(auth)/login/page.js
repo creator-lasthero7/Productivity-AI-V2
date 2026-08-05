@@ -6,7 +6,12 @@ import { useApp } from '@/context/AppContext';
 import Logo from '@/components/layout/Logo';
 import { auth, googleProvider } from '@/lib/firebase';
 import { signInWithPopup } from 'firebase/auth';
+import dynamic from 'next/dynamic';
 import styles from './login.module.css';
+
+const LiquidEther = dynamic(() => import('@/components/common/LiquidEther'), {
+  ssr: false,
+});
 
 export default function LoginPage() {
   const router = useRouter();
@@ -95,7 +100,6 @@ export default function LoginPage() {
         router.push('/dashboard');
       } catch (error) {
         console.warn("Google OAuth popup event:", error?.code, error?.message);
-        // If user explicitly cancelled or closed the Google popup, do NOT log in!
         if (
           error?.code === 'auth/popup-closed-by-user' ||
           error?.code === 'auth/cancelled-popup-request' ||
@@ -105,7 +109,6 @@ export default function LoginPage() {
           return;
         }
 
-        // Only fallback if Firebase keys are unconfigured
         if (!process.env.NEXT_PUBLIC_FIREBASE_API_KEY || process.env.NEXT_PUBLIC_FIREBASE_API_KEY === 'demo-api-key') {
           loginUser('google.user@productivity.ai', 'Google User');
           router.push('/dashboard');
@@ -119,11 +122,25 @@ export default function LoginPage() {
 
   return (
     <div className={styles.loginPage}>
-      {/* Animated background */}
-      <div className={styles.bgOrbs}>
-        <div className={`${styles.orb} ${styles.orb1}`} />
-        <div className={`${styles.orb} ${styles.orb2}`} />
-        <div className={`${styles.orb} ${styles.orb3}`} />
+      {/* LiquidEther background */}
+      <div style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', zIndex: 0, overflow: 'hidden' }}>
+        <LiquidEther
+          colors={['#FFC857', '#deab3a', '#D90429']}
+          mouseForce={20}
+          cursorSize={100}
+          isViscous={false}
+          viscous={30}
+          iterationsViscous={32}
+          iterationsPoisson={32}
+          resolution={0.5}
+          isBounce={false}
+          autoDemo={true}
+          autoSpeed={0.5}
+          autoIntensity={2.2}
+          takeoverDuration={0.25}
+          autoResumeDelay={3000}
+          autoRampDuration={0.6}
+        />
       </div>
 
       <div className={styles.loginContainer}>

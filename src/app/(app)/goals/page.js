@@ -219,7 +219,7 @@ export default function GoalsPage() {
                   </div>
                   <div className={styles.goalHeaderInfo}>
                     <h3 className={styles.goalTitleText}>{goal.title}</h3>
-                    <span className={`badge badge-purple ${styles.goalCategory}`}>{goal.category}</span>
+                    <span className={`badge badge-teal ${styles.goalCategory}`}>{goal.category}</span>
                   </div>
                   <div className={styles.progressCircleContainer}>
                     <div className={styles.progressPercentage}>{goal.progress}%</div>
@@ -233,7 +233,7 @@ export default function GoalsPage() {
                       className="progress-bar-fill"
                       style={{
                         width: `${goal.progress}%`,
-                        background: goal.progress === 100 ? 'var(--gradient-teal)' : 'var(--gradient-purple)',
+                        background: 'var(--gradient-teal)',
                       }}
                     />
                   </div>
@@ -293,7 +293,7 @@ export default function GoalsPage() {
                 step="5"
                 value={goalProgressVal}
                 onChange={(e) => setGoalProgressVal(Number(e.target.value))}
-                style={{ width: '100%', accentColor: '#6161ff', cursor: 'pointer' }}
+                style={{ width: '100%', accentColor: 'var(--color-primary)', cursor: 'pointer' }}
               />
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', marginTop: '12px' }}>
                 {[25, 50, 75, 100].map((val) => (

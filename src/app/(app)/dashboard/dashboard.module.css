@@ -62,7 +62,7 @@
   left: 0;
   width: 4px;
   height: 100%;
-  background: linear-gradient(180deg, #6161ff 0%, #9450fd 100%);
+  background: var(--gradient-teal);
   border-radius: 4px 0 0 4px;
 }
 
@@ -343,7 +343,7 @@
 }
 
 .aiBeginBtn:hover {
-  background: #6161ff;
+  background: var(--color-primary);
   transform: translateY(-1px);
 }
 
@@ -464,7 +464,7 @@
 
 .waveBar {
   flex: 1;
-  background: #6161ff;
+  background: var(--color-primary);
   border-radius: 10px;
   animation: wavePulse 1.2s ease-in-out infinite alternate;
 }
@@ -495,7 +495,7 @@
 }
 
 .audioMicBtn:hover {
-  background: #6161ff;
+  background: var(--color-primary);
   color: white;
   transform: scale(1.1);
 }

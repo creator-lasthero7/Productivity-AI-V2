@@ -13,76 +13,78 @@
   --font-display: 'Poppins', sans-serif;
   --font-mono: 'DM Sans', monospace;
 
-  /* Core Palette */
-  --color-primary: #6161ff;
-  --color-primary-light: #e7ecff;
-  --color-primary-dark: #4a4ad4;
-  --color-amber: #f5a623;
-  --color-green: #34c759;
-  --color-red: #ff3b5c;
-  --color-cyan: #3ac9ff;
-  --color-violet: #9450fd;
-  --color-peach: #ff9f7f;
+  /* Colors Palette Visualizer — Dark Theme (Default) */
+  --primary: #FFC857;
+  --secondary: #deab3a;
+  --text: #FFFFFF;
+  --accent: #D90429;
+  --bg: #2B2B2B;
+  --defaultColor: #936a00;
 
-  /* Background (Light Mode - Nature Canvas) */
-  --bg-primary: transparent;
-  --bg-secondary: rgba(255, 255, 255, 0.85);
-  --bg-elevated: rgba(255, 255, 255, 0.95);
-  --bg-surface: rgba(245, 246, 248, 0.7);
-  --bg-canvas-gradient: linear-gradient(180deg,
-    #87CEEB 0%,
-    #B0E0FF 20%,
-    #C8E6C9 45%,
-    #A5D6A7 65%,
-    #81C784 85%,
-    #66BB6A 100%
-  );
+  /* Core Palette */
+  --color-primary: #FFC857;
+  --color-primary-light: #FFE4A0;
+  --color-primary-dark: #deab3a;
+  --color-amber: #deab3a;
+  --color-green: #8FBF9F;
+  --color-red: #D90429;
+  --color-cyan: #FFC857;
+  --color-violet: #936a00;
+  --color-peach: #FFC857;
+  --color-default: #936a00;
+
+  /* Backgrounds */
+  --bg-primary: #2B2B2B;
+  --bg-secondary: rgba(43, 43, 43, 0.85);
+  --bg-elevated: rgba(53, 53, 53, 0.95);
+  --bg-surface: rgba(35, 35, 35, 0.7);
 
   /* Accents */
-  --accent-teal: #6161ff;
-  --accent-teal-dim: rgba(97, 97, 255, 0.12);
-  --accent-purple: #9450fd;
-  --accent-purple-dim: rgba(148, 80, 253, 0.12);
-  --accent-amber: #f5a623;
-  --accent-orange: #ff9f7f;
-  --accent-rose: #ff3b5c;
-  --accent-blue: #3ac9ff;
-  --accent-green: #34c759;
+  --accent-teal: #FFC857;
+  --accent-teal-dim: rgba(255, 200, 87, 0.15);
+  --accent-purple: #936a00;
+  --accent-purple-dim: rgba(147, 106, 0, 0.15);
+  --accent-amber: #deab3a;
+  --accent-orange: #FFC857;
+  --accent-rose: #D90429;
+  --accent-blue: #deab3a;
+  --accent-green: #8FBF9F;
 
   /* Text */
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-tertiary: #475569;
-  --text-inverse: #ffffff;
+  --text-primary: #FFFFFF;
+  --text-secondary: #E2E8F0;
+  --text-tertiary: #94A3B8;
+  --text-inverse: #2B2B2B;
 
   /* Cards & Glass */
-  --card-bg: rgba(255, 255, 255, 0.82);
-  --card-bg-hover: rgba(255, 255, 255, 0.95);
-  --card-border: rgba(15, 23, 42, 0.18);
-  --card-shadow: 0 8px 32px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
-  --card-shadow-hover: 0 16px 48px rgba(15, 23, 42, 0.12), 0 4px 16px rgba(0, 0, 0, 0.06);
+  --card-bg: rgba(43, 43, 43, 0.85);
+  --card-bg-hover: rgba(53, 53, 53, 0.95);
+  --card-border: rgba(255, 200, 87, 0.2);
+  --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.2);
+  --card-shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.25);
 
   /* Glass */
-  --glass-bg: rgba(255, 255, 255, 0.82);
-  --glass-bg-hover: rgba(255, 255, 255, 0.95);
-  --glass-bg-solid: rgba(255, 255, 255, 0.92);
-  --glass-border: rgba(15, 23, 42, 0.18);
-  --glass-border-hover: rgba(97, 97, 255, 0.5);
-  --glass-border-bright: rgba(97, 97, 255, 0.6);
+  --glass-bg: rgba(43, 43, 43, 0.82);
+  --glass-bg-hover: rgba(53, 53, 53, 0.95);
+  --glass-bg-solid: rgba(43, 43, 43, 0.95);
+  --glass-border: rgba(255, 200, 87, 0.2);
+  --glass-border-hover: rgba(255, 200, 87, 0.5);
+  --glass-border-bright: rgba(255, 200, 87, 0.6);
   --glass-blur: 0px;
   --glass-blur-heavy: 0px;
-  --glass-panel-inner: rgba(255, 255, 255, 0.65);
+  --glass-panel-inner: rgba(35, 35, 35, 0.65);
 
   /* Gradients */
-  --gradient-teal: linear-gradient(135deg, #6161ff 0%, #3ac9ff 100%);
-  --gradient-purple: linear-gradient(135deg, #9450fd 0%, #6161ff 100%);
-  --gradient-amber: linear-gradient(135deg, #f5a623 0%, #ff9f7f 100%);
+  --gradient-teal: linear-gradient(135deg, #FFC857 0%, #deab3a 100%);
+  --gradient-purple: linear-gradient(135deg, #deab3a 0%, #936a00 100%);
+  --gradient-amber: linear-gradient(135deg, #FFC857 0%, #D90429 100%);
+  --gradient-orange: linear-gradient(135deg, #FFC857 0%, #D90429 100%);
 
   /* Shadows */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.12);
-  --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.16);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.5);
 
   /* Spacing */
   --space-1: 0.25rem;
@@ -138,12 +140,7 @@ body {
   font-size: 15px;
   line-height: 1.6;
   color: var(--text-primary);
-  background-color: #eaf4fd;
-  background-image: url('/images/sunshine_light_bg.png'), url('file:///C:/Users/Vishwam%20Darji/.gemini/antigravity-ide/brain/9f80c65b-d5b7-4657-b784-10538c016ac7/sunshine_light_bg_1785834325284.png');
-  background-attachment: fixed;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background-color: var(--bg);
   min-height: 100vh;
   overflow-x: hidden;
 }
@@ -172,22 +169,22 @@ body.light [class*="pillActive"],
 body.light [class*="activeView"],
 body.light [class*="tabActive"],
 body.light .btn-primary {
-  background: #6161ff !important;
-  color: #ffffff !important;
-  box-shadow: 0 4px 14px rgba(97, 97, 255, 0.35) !important;
+  background: var(--color-primary) !important;
+  color: #353535 !important;
+  box-shadow: 0 4px 14px rgba(143, 191, 159, 0.35) !important;
 }
 
 body.light [class*="checkedBtn"],
 body.light [class*="doneBtn"] {
-  background: #22c55e !important;
+  background: #68a67d !important;
   color: #ffffff !important;
-  border-color: #16a34a !important;
+  border-color: #24613b !important;
 }
 
 body.light [class*="dotCompleted"] {
-  background: #6161ff !important;
+  background: var(--color-primary) !important;
   border-color: transparent !important;
-  box-shadow: 0 0 8px rgba(97, 97, 255, 0.4) !important;
+  box-shadow: 0 0 8px rgba(143, 191, 159, 0.4) !important;
 }
 
 body.light [class*="habitStatusRow"] {
@@ -570,8 +567,8 @@ a:hover { color: var(--color-primary-dark); }
 }
 
 .input:focus, input:focus, textarea:focus, select:focus {
-  border-color: #6161ff !important;
-  box-shadow: 0 0 0 3px rgba(97, 97, 255, 0.25) !important;
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 3px rgba(255, 200, 87, 0.25) !important;
   background: var(--card-bg-hover) !important;
 }
 
@@ -621,8 +618,8 @@ select.input {
   letter-spacing: 0.02em;
 }
 
-.badge-teal { background: rgba(97, 97, 255, 0.12); color: #6161ff; }
-.badge-purple { background: rgba(148, 80, 253, 0.12); color: #9450fd; }
+.badge-teal { background: rgba(255, 200, 87, 0.15); color: var(--color-primary); }
+.badge-purple { background: rgba(222, 171, 58, 0.15); color: var(--color-secondary); }
 .badge-amber { background: rgba(245, 166, 35, 0.15); color: #d4900c; }
 .badge-rose { background: rgba(255, 59, 92, 0.12); color: #ff3b5c; }
 .badge-blue { background: rgba(58, 201, 255, 0.12); color: #0ea5e9; }
@@ -1033,45 +1030,136 @@ select.input {
 /* ========================================
    DARK MODE — Night Sky Theme
    ======================================== */
+/* ========================================
+   THEME PALETTE OVERRIDES (Colors Visualizer)
+   ======================================== */
 body.light {
-  background-color: #eaf4fd;
-  background-image: url('/images/sunshine_light_bg.png'), url('file:///C:/Users/Vishwam%20Darji/.gemini/antigravity-ide/brain/9f80c65b-d5b7-4657-b784-10538c016ac7/sunshine_light_bg_1785834325284.png');
-  background-attachment: fixed;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  /* Colors Palette Visualizer — Light Theme */
+  --primary: #8FBF9F;
+  --secondary: #68a67d;
+  --text: #353535;
+  --accent: #F18F01;
+  --bg: #F5ECD7;
+  --defaultColor: #24613b;
+
+  --color-primary: #8FBF9F;
+  --color-primary-light: #D6EADF;
+  --color-primary-dark: #68a67d;
+  --color-secondary: #68a67d;
+  --color-amber: #F18F01;
+  --color-green: #68a67d;
+  --color-red: #D90429;
+  --color-cyan: #8FBF9F;
+  --color-violet: #24613b;
+  --color-peach: #F18F01;
+  --color-default: #24613b;
+
+  --bg-primary: #F5ECD7;
+  --bg-secondary: rgba(245, 236, 215, 0.85);
+  --bg-elevated: rgba(255, 249, 237, 0.95);
+  --bg-surface: rgba(237, 226, 200, 0.7);
+
+  --accent-teal: #8FBF9F;
+  --accent-teal-dim: rgba(143, 191, 159, 0.15);
+  --accent-purple: #24613b;
+  --accent-purple-dim: rgba(36, 97, 59, 0.15);
+  --accent-amber: #F18F01;
+  --accent-orange: #F18F01;
+  --accent-rose: #D90429;
+  --accent-blue: #68a67d;
+  --accent-green: #68a67d;
+
+  --text-primary: #353535;
+  --text-secondary: #4A5568;
+  --text-tertiary: #718096;
+  --text-inverse: #FFFFFF;
+
+  --card-bg: rgba(245, 236, 215, 0.85);
+  --card-bg-hover: rgba(255, 249, 237, 0.95);
+  --card-border: rgba(53, 53, 53, 0.15);
+  --card-shadow: 0 8px 32px rgba(53, 53, 53, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+  --card-shadow-hover: 0 16px 48px rgba(53, 53, 53, 0.12), 0 4px 16px rgba(0, 0, 0, 0.06);
+
+  --glass-bg: rgba(245, 236, 215, 0.85);
+  --glass-bg-hover: rgba(255, 249, 237, 0.95);
+  --glass-bg-solid: rgba(245, 236, 215, 0.95);
+  --glass-border: rgba(53, 53, 53, 0.15);
+  --glass-border-hover: rgba(143, 191, 159, 0.6);
+  --glass-border-bright: rgba(143, 191, 159, 0.7);
+  --glass-panel-inner: rgba(237, 226, 200, 0.65);
+
+  --gradient-teal: linear-gradient(135deg, #8FBF9F 0%, #68a67d 100%);
+  --gradient-purple: linear-gradient(135deg, #68a67d 0%, #24613b 100%);
+  --gradient-amber: linear-gradient(135deg, #F18F01 0%, #8FBF9F 100%);
+  --gradient-orange: linear-gradient(135deg, #F18F01 0%, #8FBF9F 100%);
+
+  background-color: #F5ECD7;
+  color: #353535;
 }
 
 body.dark,
 body:not(.light) {
-  background-color: #0b0f19;
-  background-image: url('/images/night_dark_bg.png'), url('file:///C:/Users/Vishwam%20Darji/.gemini/antigravity-ide/brain/9f80c65b-d5b7-4657-b784-10538c016ac7/night_dark_bg_1785834341807.png');
-  background-attachment: fixed;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  /* Colors Palette Visualizer — Dark Theme */
+  --primary: #FFC857;
+  --secondary: #deab3a;
+  --text: #FFFFFF;
+  --accent: #D90429;
+  --bg: #2B2B2B;
+  --defaultColor: #936a00;
 
-  --text-primary: #ffffff;
-  --text-secondary: #cbd5e1;
-  --text-tertiary: #94a3b8;
-  --text-inverse: #0f172a;
+  --color-primary: #FFC857;
+  --color-primary-light: #FFE4A0;
+  --color-primary-dark: #deab3a;
+  --color-secondary: #deab3a;
+  --color-amber: #deab3a;
+  --color-green: #8FBF9F;
+  --color-red: #D90429;
+  --color-cyan: #FFC857;
+  --color-violet: #936a00;
+  --color-peach: #FFC857;
+  --color-default: #936a00;
 
-  --card-bg: rgba(15, 23, 42, 0.65);
-  --card-bg-hover: rgba(24, 34, 60, 0.75);
-  --card-border: rgba(255, 255, 255, 0.15);
-  --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3);
-  --card-shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.5), 0 4px 16px rgba(0, 0, 0, 0.35);
+  --bg-primary: #2B2B2B;
+  --bg-secondary: rgba(43, 43, 43, 0.85);
+  --bg-elevated: rgba(53, 53, 53, 0.95);
+  --bg-surface: rgba(35, 35, 35, 0.7);
 
-  --glass-bg: rgba(15, 23, 42, 0.65);
-  --glass-bg-hover: rgba(24, 34, 60, 0.75);
-  --glass-bg-solid: rgba(15, 23, 42, 0.85);
-  --glass-border: rgba(255, 255, 255, 0.15);
-  --glass-border-hover: rgba(97, 97, 255, 0.5);
-  --glass-panel-inner: rgba(10, 15, 30, 0.55);
+  --accent-teal: #FFC857;
+  --accent-teal-dim: rgba(255, 200, 87, 0.15);
+  --accent-purple: #936a00;
+  --accent-purple-dim: rgba(147, 106, 0, 0.15);
+  --accent-amber: #deab3a;
+  --accent-orange: #FFC857;
+  --accent-rose: #D90429;
+  --accent-blue: #deab3a;
+  --accent-green: #8FBF9F;
 
-  --bg-secondary: rgba(15, 23, 42, 0.65);
-  --bg-elevated: rgba(24, 34, 60, 0.75);
-  --bg-surface: rgba(10, 15, 30, 0.55);
+  --text-primary: #FFFFFF;
+  --text-secondary: #E2E8F0;
+  --text-tertiary: #94A3B8;
+  --text-inverse: #2B2B2B;
+
+  --card-bg: rgba(43, 43, 43, 0.85);
+  --card-bg-hover: rgba(53, 53, 53, 0.95);
+  --card-border: rgba(255, 200, 87, 0.2);
+  --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.2);
+  --card-shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.25);
+
+  --glass-bg: rgba(43, 43, 43, 0.82);
+  --glass-bg-hover: rgba(53, 53, 53, 0.95);
+  --glass-bg-solid: rgba(43, 43, 43, 0.95);
+  --glass-border: rgba(255, 200, 87, 0.2);
+  --glass-border-hover: rgba(255, 200, 87, 0.5);
+  --glass-border-bright: rgba(255, 200, 87, 0.6);
+  --glass-panel-inner: rgba(35, 35, 35, 0.65);
+
+  --gradient-teal: linear-gradient(135deg, #FFC857 0%, #deab3a 100%);
+  --gradient-purple: linear-gradient(135deg, #deab3a 0%, #936a00 100%);
+  --gradient-amber: linear-gradient(135deg, #FFC857 0%, #D90429 100%);
+  --gradient-orange: linear-gradient(135deg, #FFC857 0%, #D90429 100%);
+
+  background-color: #2B2B2B;
+  color: #FFFFFF;
 }
 
 /* Dark mode scrollbar */

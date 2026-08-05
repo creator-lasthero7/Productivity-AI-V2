@@ -13,7 +13,8 @@
     "next": "^16.2.9",
     "nodemailer": "^9.0.3",
     "react": "^18.3.0",
-    "react-dom": "^18.3.0"
+    "react-dom": "^18.3.0",
+    "three": "^0.170.0"
   },
   "devDependencies": {
     "eslint": "^8.57.0",

@@ -33,12 +33,13 @@ Respond with exactly one sentence.`;
         'Authorization': `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: "nvidia/llama-3.3-nemotron-super-49b-v1.5",
+        model: "meta/llama-3.1-8b-instruct",
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: userMessage }
         ],
         temperature: 0.7,
+        max_tokens: 128,
       }),
     });
 

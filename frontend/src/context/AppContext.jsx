@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import PixelThemeTransition from '../components/common/PixelThemeTransition.jsx';
+import { safeSetItem } from '../utils/imageCompressor.js';
 
 const AppContext = createContext();
 
@@ -103,7 +104,7 @@ export function AppProvider({ children }) {
     if (pixelTransitionRef.current) {
       pixelTransitionRef.current.startTransition(newTheme, () => {
         setTheme(newTheme);
-        localStorage.setItem('prod_ai_theme', newTheme);
+        safeSetItem('prod_ai_theme', newTheme);
         if (newTheme === 'light') {
           document.body.classList.add('light');
         } else {
@@ -112,7 +113,7 @@ export function AppProvider({ children }) {
       });
     } else {
       setTheme(newTheme);
-      localStorage.setItem('prod_ai_theme', newTheme);
+      safeSetItem('prod_ai_theme', newTheme);
       if (newTheme === 'light') {
         document.body.classList.add('light');
       } else {
@@ -138,18 +139,18 @@ export function AppProvider({ children }) {
         avatar: perUserAvatar
       };
       if (perUserAvatar) {
-        localStorage.setItem(key, perUserAvatar);
+        safeSetItem(key, perUserAvatar);
       } else {
         localStorage.removeItem(key);
       }
-      localStorage.setItem('prod_ai_user', JSON.stringify(newUser));
+      safeSetItem('prod_ai_user', newUser);
       return newUser;
     });
   };
 
   const logoutUser = () => {
     if (user?.email && user?.avatar) {
-      localStorage.setItem(getAvatarKey(user.email), user.avatar);
+      safeSetItem(getAvatarKey(user.email), user.avatar);
     }
     setUser(null);
     localStorage.removeItem('prod_ai_user');

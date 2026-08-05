@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useApp } from '@/context/AppContext';
 import PageHeader from '@/components/layout/PageHeader';
+import { compressImage } from '@/utils/imageCompressor';
 import styles from './settings.module.css';
 
 export default function SettingsPage() {
@@ -99,7 +100,7 @@ export default function SettingsPage() {
                     width: '64px',
                     height: '64px',
                     borderRadius: '50%',
-                    background: 'linear-gradient(135deg, #6161ff, #9b51e0)',
+                    background: 'var(--gradient-teal)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -122,16 +123,16 @@ export default function SettingsPage() {
                       accept="image/*"
                       id="profile-photo-upload"
                       style={{ display: 'none' }}
-                      onChange={(e) => {
+                      onChange={async (e) => {
                         const file = e.target.files?.[0];
                         if (file) {
-                          const reader = new FileReader();
-                          reader.onloadend = () => {
-                            const dataUrl = reader.result;
+                          try {
+                            const dataUrl = await compressImage(file, 200, 200, 0.75);
                             setProfile(prev => ({ ...prev, avatar: dataUrl }));
                             loginUser(profile.email, profile.name, dataUrl);
-                          };
-                          reader.readAsDataURL(file);
+                          } catch (err) {
+                            console.error('Image compression failed:', err);
+                          }
                         }
                       }}
                     />

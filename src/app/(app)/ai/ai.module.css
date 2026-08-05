@@ -91,9 +91,9 @@
 }
 
 .assistantWrapper .avatar {
-  background: #6161ff;
-  box-shadow: 0 4px 12px rgba(97, 97, 255, 0.35);
-  color: white;
+  background: var(--color-primary);
+  box-shadow: 0 4px 12px rgba(255, 200, 87, 0.35);
+  color: #2B2B2B;
 }
 
 .bubble {
@@ -106,11 +106,11 @@
 }
 
 .userBubble {
-  background: rgba(97, 97, 255, 0.25);
+  background: rgba(255, 200, 87, 0.2);
   color: var(--text-primary);
-  border: 1px solid rgba(97, 97, 255, 0.4);
+  border: 1px solid rgba(255, 200, 87, 0.4);
   border-bottom-right-radius: 6px;
-  box-shadow: 0 2px 12px rgba(97, 97, 255, 0.12);
+  box-shadow: 0 2px 12px rgba(255, 200, 87, 0.12);
 }
 
 .assistantBubble {
@@ -122,9 +122,9 @@
 }
 
 .actionBubble {
-  border-color: #6161ff;
-  box-shadow: 0 4px 16px rgba(97, 97, 255, 0.25);
-  background: rgba(97, 97, 255, 0.12);
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 16px rgba(255, 200, 87, 0.25);
+  background: rgba(255, 200, 87, 0.12);
 }
 
 .msgContent {
@@ -132,7 +132,7 @@
 }
 
 .msgContent strong {
-  color: #6161ff;
+  color: var(--color-primary);
 }
 
 .msgContent em {
@@ -180,16 +180,16 @@
 
 .speakBtnActive {
   opacity: 1;
-  background: rgba(97, 97, 255, 0.2);
-  border-color: #6161ff;
+  background: rgba(255, 200, 87, 0.2);
+  border-color: var(--color-primary);
   animation: pulse 1.5s infinite;
 }
 
 /* Buffering / Generating Indicator */
 .bufferingBubble {
-  background: rgba(97, 97, 255, 0.15) !important;
-  border: 1px solid rgba(97, 97, 255, 0.4) !important;
-  box-shadow: 0 4px 20px rgba(97, 97, 255, 0.25) !important;
+  background: rgba(255, 200, 87, 0.15) !important;
+  border: 1px solid rgba(255, 200, 87, 0.4) !important;
+  box-shadow: 0 4px 20px rgba(255, 200, 87, 0.25) !important;
   padding: 12px 20px !important;
 }
 
@@ -217,7 +217,7 @@
 .dot {
   width: 7px;
   height: 7px;
-  background: #6161ff;
+  background: var(--color-primary);
   border-radius: 50%;
   animation: dotPulse 1.2s infinite ease-in-out both;
 }
@@ -237,9 +237,9 @@
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-3) var(--space-6);
-  background: rgba(97, 97, 255, 0.12);
-  border-top: 1px solid rgba(97, 97, 255, 0.3);
-  color: #6161ff;
+  background: rgba(255, 200, 87, 0.12);
+  border-top: 1px solid rgba(255, 200, 87, 0.3);
+  color: var(--color-primary);
   font-family: var(--font-accent);
   font-size: 0.8rem;
   font-weight: 700;
@@ -250,7 +250,7 @@
 .wave {
   width: 3px;
   height: 15px;
-  background-color: #6161ff;
+  background-color: var(--color-primary);
   border-radius: 3px;
   animation: bounce 1s ease-in-out infinite;
 }
@@ -290,24 +290,24 @@
 }
 
 .micBtn:hover {
-  background: rgba(97, 97, 255, 0.15);
-  color: #6161ff;
-  border-color: #6161ff;
+  background: rgba(255, 200, 87, 0.15);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
   transform: scale(1.05);
 }
 
 .micActive {
-  background: #6161ff;
-  color: white;
+  background: var(--color-primary);
+  color: #2B2B2B;
   border-color: transparent;
-  box-shadow: 0 0 20px rgba(97, 97, 255, 0.4);
+  box-shadow: 0 0 20px rgba(255, 200, 87, 0.4);
   animation: pulse 1.5s infinite;
 }
 
 @keyframes pulse {
-  0% { transform: scale(1); box-shadow: 0 0 15px rgba(97, 97, 255, 0.3); }
-  50% { transform: scale(1.1); box-shadow: 0 0 25px rgba(97, 97, 255, 0.5); }
-  100% { transform: scale(1); box-shadow: 0 0 15px rgba(97, 97, 255, 0.3); }
+  0% { transform: scale(1); box-shadow: 0 0 15px rgba(255, 200, 87, 0.3); }
+  50% { transform: scale(1.1); box-shadow: 0 0 25px rgba(255, 200, 87, 0.5); }
+  100% { transform: scale(1); box-shadow: 0 0 15px rgba(255, 200, 87, 0.3); }
 }
 
 .chatInput {
@@ -324,9 +324,9 @@
 }
 
 .chatInput:focus {
-  border-color: #6161ff;
+  border-color: var(--color-primary);
   background: var(--card-bg-hover);
-  box-shadow: 0 0 16px rgba(97, 97, 255, 0.25);
+  box-shadow: 0 0 16px rgba(255, 200, 87, 0.25);
 }
 
 .chatInput:disabled {

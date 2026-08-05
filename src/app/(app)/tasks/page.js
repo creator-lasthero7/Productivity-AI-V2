@@ -246,7 +246,7 @@ export default function TasksPage() {
                       ) : (
                         <span
                           className={styles.colorDot}
-                          style={{ background: task.marker.value || '#6161ff' }}
+                          style={{ background: task.marker.value || 'var(--color-primary)' }}
                         />
                       )}
                     </div>
@@ -357,7 +357,7 @@ export default function TasksPage() {
                     style={{
                       padding: '18px',
                       cursor: 'pointer',
-                      borderLeft: ev.done ? '4px solid #34c759' : '4px solid #6161ff',
+                      borderLeft: ev.done ? '4px solid #8FBF9F' : '4px solid var(--color-primary)',
                       opacity: ev.done ? 0.6 : 1,
                       display: 'flex',
                       flexDirection: 'column',
@@ -370,7 +370,7 @@ export default function TasksPage() {
                     title="Click to view details or toggle completion"
                   >
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span className={`badge ${ev.done ? 'badge-teal' : 'badge-purple'}`}>
+                      <span className={`badge ${ev.done ? 'badge-teal' : 'badge-amber'}`}>
                         {ev.done ? '✅ Completed' : (ev.type ? ev.type.toUpperCase() : 'MEETING')}
                       </span>
                       <span style={{ fontSize: '0.8rem', color: 'var(--text-tertiary)' }}>

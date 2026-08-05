@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/firebase';
 import { collection, query, where, getDocs } from 'firebase/firestore';
+import nodemailer from 'nodemailer';
 
 export async function POST(request) {
   try {
@@ -78,18 +79,15 @@ export async function POST(request) {
         </html>
       `;
 
-      let nodemailer;
-      try { nodemailer = require('nodemailer'); } catch (e) { }
-
       let sent = false;
       let transportInfo = '';
 
-      if (nodemailer && process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
+      if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
         try {
           const transporter = nodemailer.createTransport({
             host: process.env.SMTP_HOST,
-            port: Number(process.env.SMTP_PORT) || 587,
-            secure: process.env.SMTP_SECURE === 'true',
+            port: Number(process.env.SMTP_PORT) || 465,
+            secure: Number(process.env.SMTP_PORT) === 465 || process.env.SMTP_SECURE === 'true',
             auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
           });
 
@@ -103,7 +101,8 @@ export async function POST(request) {
           sent = true;
           transportInfo = `Deadline alert sent via SMTP to ${recipientEmail}`;
         } catch (err) {
-          console.error('Nodemailer deadline email failed:', err);
+          console.error('Nodemailer deadline email failed:', err.message);
+          transportInfo = `SMTP error: ${err.message}`;
         }
       }
 
@@ -164,12 +163,13 @@ export async function POST(request) {
             'Authorization': `Bearer ${apiKey}`,
           },
           body: JSON.stringify({
-            model: "nvidia/llama-3.3-nemotron-super-49b-v1.5",
+            model: "meta/llama-3.1-8b-instruct",
             messages: [
-              { role: "system", content: `Write a short 2-sentence motivational morning briefing for ${recipientName} based on their tasks and habits. Use emojis.` },
+              { role: "system", content: `Write a short 2-sentence motivational morning briefing for ${recipientName} based on their tasks and habits. Use emojis. Be concise.` },
               { role: "user", content: `Tasks:\n${taskText}\n\nHabits:\n${habitText}` }
             ],
             temperature: 0.7,
+            max_tokens: 150,
           }),
         });
 
@@ -178,7 +178,7 @@ export async function POST(request) {
           aiBriefing = data.choices?.[0]?.message?.content?.trim() || aiBriefing;
         }
       } catch (err) {
-        console.warn('AI Email Briefing generation error:', err);
+        console.warn('AI Email Briefing generation error:', err.message);
       }
     }
 
@@ -386,22 +386,15 @@ export async function POST(request) {
       </html>
     `;
 
-    let nodemailer;
-    try {
-      nodemailer = require('nodemailer');
-    } catch (e) {
-      console.log('Nodemailer not installed. Executing simulated dispatch.');
-    }
-
     let sent = false;
     let transportInfo = '';
 
-    if (nodemailer && process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
+    if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
       try {
         const transporter = nodemailer.createTransport({
           host: process.env.SMTP_HOST,
-          port: Number(process.env.SMTP_PORT) || 587,
-          secure: process.env.SMTP_SECURE === 'true',
+          port: Number(process.env.SMTP_PORT) || 465,
+          secure: Number(process.env.SMTP_PORT) === 465 || process.env.SMTP_SECURE === 'true',
           auth: {
             user: process.env.SMTP_USER,
             pass: process.env.SMTP_PASS,
@@ -409,7 +402,7 @@ export async function POST(request) {
         });
 
         await transporter.sendMail({
-          from: `"ProductivityAI Alert" <${process.env.SMTP_USER}>`,
+          from: `"ProductivityAI" <${process.env.SMTP_USER}>`,
           to: recipientEmail,
           subject: '⚡ ProductivityAI Performance Digest & Alerts',
           html: htmlContent,
@@ -418,7 +411,8 @@ export async function POST(request) {
         sent = true;
         transportInfo = `Sent via Nodemailer SMTP to ${recipientEmail}`;
       } catch (err) {
-        console.error('Nodemailer SMTP failed, falling back to simulation:', err);
+        console.error('Nodemailer SMTP failed:', err.message);
+        transportInfo = `SMTP error: ${err.message}`;
       }
     }
 

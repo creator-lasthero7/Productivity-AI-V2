@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import PageHeader from '@/components/layout/PageHeader';
 import { useApp } from '@/context/AppContext';
 import TaskModal from '@/components/dashboard/TaskModal';
@@ -24,7 +24,7 @@ const FAST_COMMANDS = [
 ];
 
 export default function DashboardPage() {
-  const { tasks, habits, events, toggleTask, toggleEvent, addTask, user, preferences, loading, goals } = useApp();
+  const { tasks, habits, events, toggleTask, toggleEvent, addTask, addHabit, addGoal, addEvent, user, preferences, loading, goals } = useApp();
   const [fabOpen, setFabOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [eventModalOpen, setEventModalOpen] = useState(false);
@@ -34,8 +34,10 @@ export default function DashboardPage() {
   
   // Voice State (Directly on Dashboard)
   const [isListening, setIsListening] = useState(false);
-  const [voiceStatus, setVoiceStatus] = useState('Speak now to ProductivityAI!');
+  const [isVoiceProcessing, setIsVoiceProcessing] = useState(false);
+  const [voiceStatus, setVoiceStatus] = useState('Tap 🎙️ and speak a command...');
   const [toastMsg, setToastMsg] = useState('');
+  const recognitionRef = useRef(null);
 
   // Filter tasks for today (only tasks with today's date, not undated ones)
   const todayStr = new Date().toISOString().split('T')[0];
@@ -95,10 +97,9 @@ export default function DashboardPage() {
     setTimeout(() => setToastMsg(''), 3500);
   };
 
-  // In-Dashboard AI Voice Chat Handler
+  // ── Dashboard Voice Chat ──────────────────────────────
   const startVoiceChat = (customText) => {
     const textToProcess = typeof customText === 'string' ? customText : null;
-    
     if (textToProcess) {
       processVoiceCommand(textToProcess);
       return;
@@ -106,111 +107,160 @@ export default function DashboardPage() {
 
     const SpeechRecognition = typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition);
     if (!SpeechRecognition) {
-      alert('Voice recognition is not supported in this browser. Click one of the quick voice prompts below to ask AI!');
+      alert('Voice recognition is not supported in this browser. Try Chrome or Edge!');
+      return;
+    }
+
+    // Toggle: stop if already listening
+    if (isListening && recognitionRef.current) {
+      recognitionRef.current.stop();
       return;
     }
 
     const recognition = new SpeechRecognition();
     recognition.lang = 'en-US';
+    recognition.continuous = false;
     recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    recognitionRef.current = recognition;
 
-    setIsListening(true);
-    setVoiceStatus('Listening to your voice command...');
+    recognition.onstart = () => {
+      setIsListening(true);
+      setVoiceStatus('🎙️ Listening... speak your command now');
+    };
 
     recognition.onresult = async (e) => {
       const text = e.results[0][0].transcript;
+      recognition.stop();
       setIsListening(false);
-      processVoiceCommand(text);
+      setVoiceStatus(`💬 You said: "${text}"`);
+      await processVoiceCommand(text);
     };
 
-    recognition.onerror = () => {
+    recognition.onnomatch = () => {
       setIsListening(false);
-      setVoiceStatus('Speak now or click a prompt below!');
+      setVoiceStatus("Couldn't catch that. Please try again!");
     };
 
-    recognition.start();
+    recognition.onerror = (event) => {
+      setIsListening(false);
+      if (event.error === 'no-speech') {
+        setVoiceStatus('No speech detected. Tap mic and try again!');
+      } else if (event.error === 'not-allowed') {
+        setVoiceStatus('Microphone access denied. Enable mic permission in browser settings.');
+      } else {
+        setVoiceStatus(`Error: ${event.error}. Please try again.`);
+      }
+    };
+
+    recognition.onend = () => {
+      setIsListening(false);
+    };
+
+    try {
+      recognition.start();
+    } catch (err) {
+      setIsListening(false);
+      setVoiceStatus('Failed to start mic. Please refresh and try again.');
+    }
   };
 
   const processVoiceCommand = async (text) => {
-    setVoiceStatus(`"${text}"`);
-    const lower = text.toLowerCase();
+    const lower = text.toLowerCase().trim();
+    setIsVoiceProcessing(true);
 
-    // Command 1: Mark / Complete Task
-    if (lower.includes('mark') || lower.includes('complete') || lower.includes('done') || lower.includes('finish')) {
-      const match = tasks.find(t => lower.includes(t.title.toLowerCase()));
-      if (match) {
-        toggleTask(match.id);
-        speakReply(`Marked task "${match.title}" as completed! Great job.`);
+    try {
+      // ── Local Quick Commands (no AI needed) ─────────────
+      // Complete / Mark Task
+      if ((lower.includes('mark') || lower.includes('complete') || lower.includes('finish') || lower.includes('done with')) && !lower.includes('not done')) {
+        const match = tasks.find(t => lower.includes(t.title.toLowerCase().trim()));
+        if (match) {
+          toggleTask(match.id);
+          speakReply(`✅ Marked "${match.title}" as completed! Great job.`);
+          return;
+        }
+      }
+
+      // Status / Progress check
+      if (lower.includes('efficiency') || lower.includes('progress') || lower.includes('how am i doing') || lower.includes('my status')) {
+        const reply = `Your efficiency is ${efficiencyRate}%. You've completed ${completedCount} of ${totalTasks} total tasks.${completedToday > 0 ? ` Today you finished ${completedToday}.` : ''}`;
+        speakReply(reply);
         return;
       }
-    }
 
-    // Command 2: See / View / Show Items
-    if (lower.includes('see') || lower.includes('view') || lower.includes('show') || lower.includes('remaining') || lower.includes('pending')) {
-      if (lower.includes('meeting')) {
-        const reply = events.length === 0 ? "You have no meetings scheduled for today." : `You have ${events.length} meeting${events.length > 1 ? 's' : ''} today: ${events.map(e => e.title).join(', ')}.`;
-        speakReply(reply);
-        return;
-      } else if (lower.includes('habit')) {
-        const reply = habits.length === 0 ? "You have no habits tracked." : `Your active habits are: ${habits.map(h => h.name).join(', ')}.`;
-        speakReply(reply);
-        return;
-      } else {
-        const pending = todayTasks.filter(t => !t.done);
-        if (pending.length === 0) {
-          speakReply("You have zero remaining tasks for today! Great job staying ahead.");
+      // Show tasks / habits / meetings
+      if ((lower.includes('show') || lower.includes('list') || lower.includes('what are') || lower.includes('tell me') || lower.includes('read')) && (lower.includes('task') || lower.includes('meeting') || lower.includes('habit') || lower.includes('remaining') || lower.includes('pending'))) {
+        if (lower.includes('meeting') || lower.includes('event')) {
+          const reply = events.length === 0 ? 'You have no meetings scheduled.' : `You have ${events.length} meeting${events.length > 1 ? 's' : ''}: ${events.slice(0, 3).map(e => e.title).join(', ')}.`;
+          speakReply(reply);
+        } else if (lower.includes('habit')) {
+          const reply = habits.length === 0 ? 'You have no habits tracked.' : `Your habits are: ${habits.map(h => h.name).join(', ')}.`;
+          speakReply(reply);
         } else {
-          const titles = pending.slice(0, 3).map(t => t.title).join(', ');
-          speakReply(`You have ${pending.length} task${pending.length > 1 ? 's' : ''} remaining today: ${titles}.`);
+          const pending = todayTasks.filter(t => !t.done);
+          if (pending.length === 0) {
+            speakReply("You're all caught up! No remaining tasks for today. Amazing work! 🎉");
+          } else {
+            speakReply(`You have ${pending.length} task${pending.length > 1 ? 's' : ''} remaining: ${pending.slice(0, 3).map(t => t.title).join(', ')}.`);
+          }
         }
         return;
       }
-    }
 
-    // Command 3: Create / Add Task or Habit
-    if (lower.includes('add') || lower.includes('create') || lower.includes('remind')) {
-      const cleanTitle = text.replace(/add task|create task|add|create|remind me to/gi, '').trim() || text;
-      addTask({
-        title: cleanTitle,
-        priority: 'HIGH',
-        category: 'WORK',
-        dueDate: todayStr,
-        done: false
-      });
-      speakReply(`Created task: ${cleanTitle}`);
-      return;
-    }
-
-    // Command 4: Common Greetings / Small Talk
-    if (lower.includes('how are you') || lower.includes('how r u') || lower.includes('hello') || lower.includes('hi ai') || lower.includes('who are you')) {
-      const reply = "I'm doing fantastic, thank you! I'm your Productivity AI assistant, ready to help you organize your tasks, habits, and calendar today.";
-      speakReply(reply);
-      return;
-    }
-
-    // Command 5: Efficiency / Status Check
-    if (lower.includes('efficiency') || lower.includes('status') || lower.includes('how am i doing') || lower.includes('progress')) {
-      const reply = `Your overall efficiency rate is ${efficiencyRate}%. You have completed ${completedCount} out of ${totalTasks} total tasks.${completedToday > 0 ? ` Today you've completed ${completedToday} tasks.` : ''}`;
-      speakReply(reply);
-      return;
-    }
-
-    // Default: Answer ANY Voice Question via AI
-    try {
+      // ── All other commands → Send to AI ─────────────────
+      setVoiceStatus('🤖 AI is thinking...');
       const res = await fetch('/api/ai', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: text,
-          tasks,
-          habits
-        })
+        body: JSON.stringify({ message: text, tasks, habits, goals, events })
       });
+
+      if (!res.ok) throw new Error('AI request failed');
+
       const data = await res.json();
-      const reply = data.reply || "I'm here to help you get work done!";
+      const reply = data.reply || "I've processed your request!";
+      const actionList = data.actions || [];
+
+      // Execute actions returned by AI
+      let actionsExecuted = 0;
+      actionList.forEach((act) => {
+        if (!act || act.type === 'NONE') return;
+        if (act.type === 'CREATE_TASK' && act.payload?.title) {
+          addTask({
+            title: act.payload.title,
+            priority: act.payload.priority || 'MEDIUM',
+            category: act.payload.category || 'Work',
+            dueDate: act.payload.dueDate || todayStr,
+            dueTime: act.payload.dueTime || '12:00 PM',
+            marker: { type: 'EMOJI', value: '📝' },
+            subtasks: []
+          });
+          actionsExecuted++;
+        } else if (act.type === 'CREATE_HABIT' && act.payload?.name) {
+          addHabit && addHabit({ name: act.payload.name, emoji: act.payload.emoji || '🔥', target: act.payload.target || 7 });
+          actionsExecuted++;
+        } else if (act.type === 'CREATE_GOAL' && act.payload?.title) {
+          addGoal && addGoal({ title: act.payload.title, category: act.payload.category || 'Career', targetDate: act.payload.targetDate || new Date(Date.now() + 30 * 86400000).toISOString().split('T')[0], milestones: [] });
+          actionsExecuted++;
+        } else if (act.type === 'CREATE_MEETING' && act.payload?.title) {
+          addEvent && addEvent({ title: act.payload.title, date: act.payload.date || todayStr, time: act.payload.time || '10:00 AM', type: 'meeting', done: false });
+          actionsExecuted++;
+        } else if (act.type === 'COMPLETE_TASK' && act.payload?.id) {
+          toggleTask(Number(act.payload.id));
+          actionsExecuted++;
+        }
+      });
+
       speakReply(reply);
+      if (actionsExecuted > 0) {
+        setToastMsg(`✅ ${actionsExecuted} action${actionsExecuted > 1 ? 's' : ''} completed!`);
+        setTimeout(() => setToastMsg(''), 3500);
+      }
     } catch (err) {
-      speakReply(`I received your message: "${text}". Ready to assist!`);
+      console.error('Voice command error:', err);
+      speakReply("Sorry, I had trouble processing that. Please try again!");
+    } finally {
+      setIsVoiceProcessing(false);
     }
   };
 
@@ -218,11 +268,13 @@ export default function DashboardPage() {
     setVoiceStatus(replyText);
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(replyText);
+      const utterance = new SpeechSynthesisUtterance(replyText.replace(/[📝✅🎙️💬🤖🎉]/g, ''));
       utterance.rate = 1.0;
+      utterance.pitch = 1.0;
       window.speechSynthesis.speak(utterance);
     }
   };
+  // ────────────────────────────────────────────────────────
 
   useEffect(() => {
     setMounted(true);
@@ -337,7 +389,7 @@ export default function DashboardPage() {
                   <span className={styles.itemIcon}>✅</span>
                   <span className={styles.itemTitle}>Today&apos;s Task List ({todayTasks.length})</span>
                 </div>
-                <span className="badge badge-teal">{todayTasks.length - completedCount} remaining</span>
+                <span className="badge badge-teal">{Math.max(0, todayTasks.length - completedToday)} remaining</span>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {todayTasks.length === 0 ? (
@@ -495,41 +547,95 @@ export default function DashboardPage() {
               {/* Audio / AI Input Voice Box (Direct In-Dashboard Voice Chat) */}
               {preferences?.showVoiceAssistant !== false && (
                 <div className={styles.audioInputCard}>
+                  {/* Status badge */}
                   {isListening && (
-                    <span className={styles.audioBadge}>
-                      🔴 Recording...
+                    <span className={styles.audioBadge} style={{ background: 'rgba(217,4,41,0.15)', color: '#D90429', border: '1px solid rgba(217,4,41,0.35)' }}>
+                      🔴 Listening...
                     </span>
                   )}
-                  <div className={styles.audioPromptText}>
+                  {isVoiceProcessing && !isListening && (
+                    <span className={styles.audioBadge} style={{ background: 'rgba(255,200,87,0.15)', color: 'var(--color-primary)', border: '1px solid rgba(255,200,87,0.35)' }}>
+                      🤖 Processing...
+                    </span>
+                  )}
+
+                  <div className={styles.audioPromptText} style={{
+                    minHeight: '2.4em',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    display: '-webkit-box',
+                    WebkitLineClamp: 2,
+                    WebkitBoxOrient: 'vertical',
+                  }}>
                     {voiceStatus}
                   </div>
 
-                  {/* Audio Wave Visualizer */}
-                  <div className={styles.audioWaveVisualizer}>
-                    <div className={styles.waveBar} />
-                    <div className={styles.waveBar} />
-                    <div className={styles.waveBar} />
-                    <div className={styles.waveBar} />
-                    <div className={styles.waveBar} />
-                    <div className={styles.waveBar} />
-                    <div className={styles.waveBar} />
-                    <div className={styles.waveBar} />
-                    <div className={styles.waveBar} />
+                  {/* Audio Wave Visualizer — animates when listening or processing */}
+                  <div className={styles.audioWaveVisualizer} style={{
+                    opacity: (isListening || isVoiceProcessing) ? 1 : 0.35,
+                    transition: 'opacity 0.3s ease'
+                  }}>
+                    {[...Array(9)].map((_, i) => (
+                      <div
+                        key={i}
+                        className={styles.waveBar}
+                        style={{
+                          animationPlayState: (isListening || isVoiceProcessing) ? 'running' : 'paused',
+                          animationDelay: `${i * 0.1}s`
+                        }}
+                      />
+                    ))}
                   </div>
 
-                  <button 
-                    className={styles.audioMicBtn} 
-                    onClick={() => startVoiceChat()}
-                    style={{
-                      background: isListening ? '#ff3b5c' : '#6161ff',
-                      color: 'white',
-                      border: 'none',
-                      animation: isListening ? 'pulse 1s infinite' : 'none'
-                    }}
-                    title="Click to speak command directly on Dashboard"
-                  >
-                    🎙️
-                  </button>
+                  <div style={{ display: 'flex', gap: '10px', alignItems: 'center', justifyContent: 'center' }}>
+                    {/* Main mic / stop button */}
+                    <button
+                      className={styles.audioMicBtn}
+                      onClick={() => startVoiceChat()}
+                      disabled={isVoiceProcessing}
+                      style={{
+                        background: isListening ? '#D90429' : isVoiceProcessing ? 'var(--color-secondary)' : 'var(--color-primary)',
+                        color: '#1a1a1a',
+                        border: 'none',
+                        animation: isListening ? 'pulse 1s infinite' : 'none',
+                        opacity: isVoiceProcessing ? 0.7 : 1,
+                        cursor: isVoiceProcessing ? 'not-allowed' : 'pointer',
+                        fontSize: '1.4rem',
+                        transition: 'all 0.25s ease'
+                      }}
+                      title={isListening ? 'Click to stop recording' : 'Click to speak a command'}
+                    >
+                      {isListening ? '⏹️' : isVoiceProcessing ? '⏳' : '🎙️'}
+                    </button>
+                  </div>
+
+                  {/* Quick voice prompts row */}
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '8px' }}>
+                    {[
+                      { label: '📋 My tasks', text: 'show my remaining tasks' },
+                      { label: '📈 Status', text: 'my status' },
+                      { label: '📅 Meetings', text: 'show my meetings' },
+                    ].map((p) => (
+                      <button
+                        key={p.text}
+                        onClick={() => startVoiceChat(p.text)}
+                        disabled={isListening || isVoiceProcessing}
+                        style={{
+                          background: 'var(--glass-panel-inner)',
+                          border: '1px solid var(--glass-border)',
+                          borderRadius: '20px',
+                          padding: '4px 12px',
+                          fontSize: '0.75rem',
+                          color: 'var(--text-secondary)',
+                          cursor: 'pointer',
+                          opacity: (isListening || isVoiceProcessing) ? 0.5 : 1,
+                          transition: 'all 0.2s ease'
+                        }}
+                      >
+                        {p.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>

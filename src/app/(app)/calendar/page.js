@@ -242,7 +242,7 @@ export default function CalendarPage() {
                               ) : (
                                 <span
                                   className={styles.colorMini}
-                                  style={{ backgroundColor: item.marker.value || '#6161ff' }}
+                                  style={{ backgroundColor: item.marker.value || 'var(--color-primary)' }}
                                 />
                               )}
                               <span className={styles.itemTitle}>{item.title}</span>
@@ -310,7 +310,7 @@ export default function CalendarPage() {
                                 {item.priority}
                               </span>
                             ) : (
-                              <span className="badge badge-purple">MEETING</span>
+                              <span className="badge badge-amber">MEETING</span>
                             )}
                             <span className={styles.weekItemTime}>{item.time || item.dueTime || 'All day'}</span>
                           </div>
