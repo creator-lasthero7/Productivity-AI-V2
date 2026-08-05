@@ -242,111 +242,39 @@ export async function POST(request) {
               <div style="background: rgba(13, 148, 136, 0.15); border: 1px solid rgba(13, 148, 136, 0.4); border-radius: 12px; padding: 16px; margin-bottom: 24px; color: #2dd4bf; font-size: 15px; line-height: 1.6;">
                 🤖 <strong>AI Coach Briefing:</strong> ${aiBriefing}
               </div>
-            .stat-grid {
-              display: grid;
-              grid-template-columns: 1fr 1fr;
-              gap: 16px;
-              margin-bottom: 30px;
-            }
-            .stat-card {
-              background: rgba(255,255,255,0.03);
-              border: 1px solid rgba(255,255,255,0.06);
-              border-radius: 12px;
-              padding: 20px;
-              text-align: center;
-            }
-            .stat-val {
-              font-size: 32px;
-              font-weight: bold;
-              color: #0d9488;
-              margin-bottom: 4px;
-            }
-            .stat-label {
-              font-size: 12px;
-              color: #9ca3af;
-              text-transform: uppercase;
-              letter-spacing: 0.05em;
-            }
-            .section-title {
-              font-size: 16px;
-              font-weight: 600;
-              border-bottom: 1px solid rgba(255,255,255,0.08);
-              padding-bottom: 8px;
-              margin-top: 30px;
-              margin-bottom: 16px;
-              color: #ffffff;
-            }
-            .item-list {
-              list-style: none;
-              padding: 0;
-              margin: 0;
-            }
-            .item-row {
-              display: flex;
-              justify-content: space-between;
-              padding: 10px 0;
-              border-bottom: 1px solid rgba(255,255,255,0.03);
-              font-size: 14px;
-            }
-            .item-row:last-child {
-              border-bottom: none;
-            }
-            .badge {
-              padding: 2px 8px;
-              border-radius: 10px;
-              font-size: 10px;
-              font-weight: bold;
-            }
-            .badge-high { background: rgba(244, 63, 94, 0.15); color: #f43f5e; }
-            .badge-med { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
-            .badge-low { background: rgba(13, 148, 136, 0.15); color: #0d9488; }
-            .footer {
-              padding: 24px;
-              text-align: center;
-              font-size: 12px;
-              color: #6b7280;
-              background: rgba(0,0,0,0.2);
-              border-top: 1px solid rgba(255,255,255,0.05);
-            }
-            .footer a {
-              color: #0d9488;
-              text-decoration: none;
-            }
-          </style>
-        </head>
-        <body>
-          <div class="container">
-            <div class="header">
-              <div class="logo">⚡ ProductivityAI</div>
-              <div class="subtitle">Your Personalized Performance Digest</div>
-            </div>
-            <div class="content">
-              <div class="greeting">Hello, ${recipientName}!</div>
               <p style="line-height: 1.5; color: #d1d5db; font-size: 14px;">
                 Here is your current status overview. Keep pushing towards your goals! Below you will find your metrics and remaining items for today.
               </p>
-              
-              <div class="stat-grid">
-                <div class="stat-card">
-                  <div class="stat-val">${taskCompletionRate}%</div>
-                  <div class="stat-label">Tasks Completed</div>
-                </div>
-                <div class="stat-card">
-                  <div class="stat-val">${pendingTasks.length}</div>
-                  <div class="stat-label">Pending Tasks</div>
-                </div>
-              </div>
+
+              <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse: collapse; margin-bottom: 30px;">
+                <tr>
+                  <td width="50%" style="padding-right: 8px;">
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 20px; text-align: center;">
+                      <div style="font-size: 32px; font-weight: bold; color: #0d9488; margin-bottom: 4px;">${taskCompletionRate}%</div>
+                      <div style="font-size: 12px; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.05em;">Tasks Completed</div>
+                    </div>
+                  </td>
+                  <td width="50%" style="padding-left: 8px;">
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 20px; text-align: center;">
+                      <div style="font-size: 32px; font-weight: bold; color: #0d9488; margin-bottom: 4px;">${pendingTasks.length}</div>
+                      <div style="font-size: 12px; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.05em;">Pending Tasks</div>
+                    </div>
+                  </td>
+                </tr>
+              </table>
 
               ${pendingTasks.length > 0 ? `
-                <div class="section-title">Remaining Tasks</div>
-                <ul class="item-list">
+                <div style="font-size: 16px; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 8px; margin-top: 30px; margin-bottom: 16px; color: #ffffff;">Remaining Tasks</div>
+                <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
                   ${pendingTasks.slice(0, 5).map(t => `
-                    <li class="item-row">
-                      <span>${t.marker?.value || '•'} <strong>${t.title}</strong></span>
-                      <span class="badge badge-${t.priority.toLowerCase() === 'high' ? 'high' : t.priority.toLowerCase() === 'medium' ? 'med' : 'low'}">${t.priority}</span>
-                    </li>
+                    <tr>
+                      <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.03); font-size: 14px;">
+                        <span>${t.marker?.value || '•'} <strong>${t.title}</strong></span>
+                        <span style="float: right; padding: 2px 8px; border-radius: 10px; font-size: 10px; font-weight: bold; ${t.priority?.toLowerCase() === 'high' ? 'background: rgba(244, 63, 94, 0.15); color: #f43f5e;' : t.priority?.toLowerCase() === 'medium' ? 'background: rgba(245, 158, 11, 0.15); color: #f59e0b;' : 'background: rgba(13, 148, 136, 0.15); color: #0d9488;'}">${t.priority}</span>
+                      </td>
+                    </tr>
                   `).join('')}
-                </ul>
+                </table>
               ` : `
                 <div style="text-align: center; padding: 20px; color: #9ca3af; font-size: 14px;">
                   🎉 Amazing work! You have no pending tasks.
@@ -354,32 +282,36 @@ export async function POST(request) {
               `}
 
               ${activeHabits.length > 0 ? `
-                <div class="section-title">Active Habit Streaks</div>
-                <ul class="item-list">
+                <div style="font-size: 16px; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 8px; margin-top: 30px; margin-bottom: 16px; color: #ffffff;">Active Habit Streaks</div>
+                <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
                   ${activeHabits.map(h => `
-                    <li class="item-row">
-                      <span>${h.emoji || '🔥'} ${h.name}</span>
-                      <span style="color: #f59e0b; font-weight: bold;">${h.streak} day streak</span>
-                    </li>
+                    <tr>
+                      <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.03); font-size: 14px;">
+                        <span>${h.emoji || '🔥'} ${h.name}</span>
+                        <span style="float: right; color: #f59e0b; font-weight: bold;">${h.streak} day streak</span>
+                      </td>
+                    </tr>
                   `).join('')}
-                </ul>
+                </table>
               ` : ''}
 
               ${activeGoals.length > 0 ? `
-                <div class="section-title">Goals Progress</div>
-                <ul class="item-list">
+                <div style="font-size: 16px; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 8px; margin-top: 30px; margin-bottom: 16px; color: #ffffff;">Goals Progress</div>
+                <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
                   ${activeGoals.map(g => `
-                    <li class="item-row">
-                      <span>${g.emoji || '🎯'} ${g.title}</span>
-                      <span style="color: #7c3aed; font-weight: bold;">${g.progress}% Done</span>
-                    </li>
+                    <tr>
+                      <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.03); font-size: 14px;">
+                        <span>${g.emoji || '🎯'} ${g.title}</span>
+                        <span style="float: right; color: #7c3aed; font-weight: bold;">${g.progress}% Done</span>
+                      </td>
+                    </tr>
                   `).join('')}
-                </ul>
+                </table>
               ` : ''}
             </div>
-            <div class="footer">
+            <div style="padding: 24px; text-align: center; font-size: 12px; color: #6b7280; background: rgba(0,0,0,0.2); border-top: 1px solid rgba(255,255,255,0.05);">
               Sent automatically by ProductivityAI Hub.<br>
-              Change your notifications preferences in <a href="http://localhost:3000/settings">Settings</a>.
+              Change your notifications preferences in <a href="http://localhost:3000/settings" style="color: #0d9488; text-decoration: none;">Settings</a>.
             </div>
           </div>
         </body>
